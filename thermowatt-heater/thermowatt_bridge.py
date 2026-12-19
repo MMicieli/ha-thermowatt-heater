@@ -1244,10 +1244,13 @@ class MyThermowattBridge:
                 # Pre-existing, bounded auth replay (unrelated to rate-limit recovery):
                 # on HTTP 401 the token is refreshed and the SAME request - including a
                 # command POST with identical body - is re-sent exactly once, inside this
-                # call. A 401 is an authentication refusal, so the first attempt is
-                # assumed not to have been executed (vendor behaviour unverified). A
-                # second 401, a failed refresh or a rate limit ends the call; there is no
-                # loop, queue or later re-send.
+                # call. Whether a 401'd POST can have been executed by the vendor is
+                # unverified, and so is vendor-side idempotency. The bridge's commands set
+                # absolute values (a setpoint, a mode, a holiday end date), which limits
+                # the duplicate-execution risk but does not prove no physical side effect;
+                # success is only confirmed by a fresh readback. A second 401, a failed
+                # refresh or a rate limit ends the call; there is no loop, queue or later
+                # re-send.
                 if self.refresh_session():
                     self._reset_headers()
                     if serial:
