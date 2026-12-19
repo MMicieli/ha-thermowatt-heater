@@ -74,13 +74,14 @@ def test_env_parsing_is_default_off_and_strict(value, expected):
     assert _flag(value) is expected
 
 
-def test_addon_option_declared_default_false_optional_and_version_not_bumped():
+def test_addon_option_declared_default_false_optional_and_version_well_formed():
     text = open(os.path.join(ADDON, "config.yaml")).read()
     options, schema = text.split("schema:")
     assert re.search(r"^\s+demand_aware_polling:\s*false\s*$", options, re.M)
     assert re.search(r"^\s+demand_aware_polling:\s*bool\?\s*$", schema, re.M)
-    # Merging this change must not itself ship an update to an auto_update add-on.
-    assert re.search(r'^version:\s*"1\.9\.0"\s*$', text, re.M)
+    # The option default must stay off in every released version; the manifest version is
+    # owned by the release process (1.10.0 shipped this option), so only its shape is pinned.
+    assert re.search(r'^version:\s*"\d+\.\d+\.\d+"\s*$', text, re.M)
 
 
 def test_run_sh_derives_the_env_only_from_the_option():
