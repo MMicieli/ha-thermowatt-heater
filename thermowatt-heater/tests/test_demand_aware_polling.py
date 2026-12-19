@@ -74,7 +74,7 @@ def test_env_parsing_is_default_off_and_strict(value, expected):
     assert _flag(value) is expected
 
 
-def test_addon_option_declared_default_false_optional_and_optional():
+def test_addon_option_declared_default_false_and_optional():
     text = open(os.path.join(ADDON, "config.yaml")).read()
     options, schema = text.split("schema:")
     assert re.search(r"^\s+demand_aware_polling:\s*false\s*$", options, re.M)
